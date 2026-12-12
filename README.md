@@ -3,7 +3,7 @@
 <p><a href="https://mehmettalhairmak.me"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img alt="Mehmet Talha Irmak, Full Stack Software Developer based in Türkiye. Backend services, mobile applications, and AWS infrastructure." src="assets/hero-light.svg" width="100%"></picture></a></p>
 
 <p>
-<a href="https://mehmettalhairmak.me"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chip/site-dark.svg"><img alt="mehmettalhairmak.me" src="assets/chip/site-light.svg" height="40"></picture></a>
+<a href="https://mehmettalhairmak.me"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chip/site-dark.svg"><img alt="Portfolio" src="assets/chip/site-light.svg" height="40"></picture></a>
 <a href="https://mehmettalhairmak.me/Mehmet-Talha-Irmak-CV.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chip/resume-dark.svg"><img alt="Download CV" src="assets/chip/resume-light.svg" height="40"></picture></a>
 <a href="https://linkedin.com/in/mehmettalhairmak"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chip/linkedin-dark.svg"><img alt="LinkedIn" src="assets/chip/linkedin-light.svg" height="40"></picture></a>
 <a href="mailto:mtalhairmak@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chip/email-dark.svg"><img alt="mtalhairmak@gmail.com" src="assets/chip/email-light.svg" height="40"></picture></a>
@@ -13,41 +13,41 @@ I build backend services with Python and TypeScript, mobile apps with React Nati
 
 **Open to Full Stack, Backend, and Mobile Developer roles** in İstanbul, Kocaeli, and remotely. Available to start immediately.
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/section/work-dark.svg"><img alt="01 Projects" src="assets/section/work-light.svg" width="100%"></picture></p>
+## Projects
 
 <p>
-<a href="https://mehmettalhairmak.me/dotquit"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work/dotquit-dark.svg"><img alt="01. DotQuit: Native macOS utility that quits apps when their last window closes. Open source · Swift." src="assets/work/dotquit-light.svg" width="98.5%"></picture></a>
-<a href="https://mehmettalhairmak.me/work/app-intelligence-mcp"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work/app-intelligence-mcp-dark.svg"><img alt="02. App Intelligence MCP: MCP server for App Store keyword rankings and saved Mixpanel reports. Open source · Go." src="assets/work/app-intelligence-mcp-light.svg" width="49%"></picture></a>
-<a href="https://mehmettalhairmak.me/work/simless"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work/simless-dark.svg"><img alt="03. sim.less: Backend development for a travel eSIM app. Neon Apps · Backend." src="assets/work/simless-light.svg" width="49%"></picture></a>
-<a href="https://mehmettalhairmak.me/work/primeclass"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work/primeclass-dark.svg"><img alt="04. Primeclass: CMS and CRM development for an airport hospitality service. Neon Apps · Full Stack." src="assets/work/primeclass-light.svg" width="49%"></picture></a>
-<a href="https://mehmettalhairmak.me/work/yuksi"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work/yuksi-dark.svg"><img alt="05. Yuksi: Contributed to an unreleased React Native app and coordinated delivery across mobile, web, and backend work. Dec 2025 – Feb 2026." src="assets/work/yuksi-light.svg" width="49%"></picture></a>
-<a href="https://mehmettalhairmak.me/work/8thsense"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work/8thsense-dark.svg"><img alt="06. 8thSense: Worked on an industrial monitoring app and related AWS services. Eight · iOS &amp; Android." src="assets/work/8thsense-light.svg" width="49%"></picture></a>
-<a href="https://mehmettalhairmak.me/work/lubrivision"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work/lubrivision-dark.svg"><img alt="07. LubriVision: Worked on a mobile app for oil analysis reports and equipment condition monitoring. Eight · iOS &amp; Android." src="assets/work/lubrivision-light.svg" width="49%"></picture></a>
+<a href="https://mehmettalhairmak.me/dotquit"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work/dotquit-dark.svg"><img alt="DotQuit. Native macOS utility that quits apps when their last window closes. Open source · Swift." src="assets/work/dotquit-light.svg" width="98.5%"></picture></a>
+<a href="https://mehmettalhairmak.me/work/app-intelligence-mcp"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work/app-intelligence-mcp-dark.svg"><img alt="App Intelligence MCP. MCP server for App Store keyword rankings and saved Mixpanel reports. Open source · Go." src="assets/work/app-intelligence-mcp-light.svg" width="49%"></picture></a>
+<a href="https://mehmettalhairmak.me/work/simless"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work/simless-dark.svg"><img alt="sim.less. Backend development for a travel eSIM app. Neon Apps · Backend." src="assets/work/simless-light.svg" width="49%"></picture></a>
+<a href="https://mehmettalhairmak.me/work/primeclass"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work/primeclass-dark.svg"><img alt="Primeclass. CMS and CRM development for an airport hospitality service. Neon Apps · Full Stack." src="assets/work/primeclass-light.svg" width="49%"></picture></a>
+<a href="https://mehmettalhairmak.me/work/yuksi"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work/yuksi-dark.svg"><img alt="Yuksi. Contributed to an unreleased React Native app and coordinated delivery across mobile, web, and backend work. Dec 2025 – Feb 2026." src="assets/work/yuksi-light.svg" width="49%"></picture></a>
+<a href="https://mehmettalhairmak.me/work/8thsense"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work/8thsense-dark.svg"><img alt="8thSense. Worked on an industrial monitoring app and related AWS services. Eight · iOS &amp; Android." src="assets/work/8thsense-light.svg" width="49%"></picture></a>
+<a href="https://mehmettalhairmak.me/work/lubrivision"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work/lubrivision-dark.svg"><img alt="LubriVision. Worked on a mobile app for oil analysis reports and equipment condition monitoring. Eight · iOS &amp; Android." src="assets/work/lubrivision-light.svg" width="49%"></picture></a>
 </p>
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/section/systems-dark.svg"><img alt="02 Open-source systems" src="assets/section/systems-light.svg" width="100%"></picture></p>
+## Open-source Systems
 
 <p>
-<a href="https://github.com/nodemt/social-engine-nest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/systems/social-engine-nest-dark.svg"><img alt="S1. Social Engine, NestJS: NestJS social backend that keeps HTTP responses under 50ms." src="assets/systems/social-engine-nest-light.svg" width="49%"></picture></a>
-<a href="https://github.com/nodemt/realtime-messaging-api-node"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/systems/realtime-messaging-api-node-dark.svg"><img alt="S2. Realtime Messaging API, Node.js · Socket.IO: REST + Socket.IO messaging with presence, retries and scheduled messages." src="assets/systems/realtime-messaging-api-node-light.svg" width="49%"></picture></a>
-<a href="https://github.com/nodemt/rss-aggregator-go"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/systems/rss-aggregator-go-dark.svg"><img alt="S3. RSS Aggregator, Go: Concurrent Go scraper with a WebSocket push hub." src="assets/systems/rss-aggregator-go-light.svg" width="49%"></picture></a>
-<a href="https://github.com/nodemt/nestjs-media-guard"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/systems/nestjs-media-guard-dark.svg"><img alt="S4. Secure Media Guard, NestJS: NestJS microservice for authorised, multi-variant image delivery." src="assets/systems/nestjs-media-guard-light.svg" width="49%"></picture></a>
+<a href="https://github.com/nodemt/social-engine-nest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/systems/social-engine-nest-dark.svg"><img alt="Social Engine, NestJS. NestJS social backend that keeps HTTP responses under 50ms." src="assets/systems/social-engine-nest-light.svg" width="49%"></picture></a>
+<a href="https://github.com/nodemt/realtime-messaging-api-node"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/systems/realtime-messaging-api-node-dark.svg"><img alt="Realtime Messaging API, Node.js · Socket.IO. REST + Socket.IO messaging with presence, retries and scheduled messages." src="assets/systems/realtime-messaging-api-node-light.svg" width="49%"></picture></a>
+<a href="https://github.com/nodemt/rss-aggregator-go"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/systems/rss-aggregator-go-dark.svg"><img alt="RSS Aggregator, Go. Concurrent Go scraper with a WebSocket push hub." src="assets/systems/rss-aggregator-go-light.svg" width="49%"></picture></a>
+<a href="https://github.com/nodemt/nestjs-media-guard"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/systems/nestjs-media-guard-dark.svg"><img alt="Secure Media Guard, NestJS. NestJS microservice for authorised, multi-variant image delivery." src="assets/systems/nestjs-media-guard-light.svg" width="49%"></picture></a>
 </p>
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/section/approach-dark.svg"><img alt="03 Engineering approach" src="assets/section/approach-light.svg" width="100%"></picture></p>
+## Engineering Approach
 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/fig-request-path-dark.svg"><img alt="Figure 1, the shape of most things I ship: a client calls the API and gets an answer in under 50 ms; the API writes to storage and enqueues slow work on RabbitMQ or BullMQ; background workers consume the queue and persist results to PostgreSQL, Redis, DynamoDB or S3." src="assets/fig-request-path-light.svg" width="100%"></picture></p>
 
 <p>
-<a href="https://mehmettalhairmak.me/work/bananaultra/edge"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/principles/1-dark.svg"><img alt="§1. Money and state change atomically, or not at all. Tested in BananaUltra › Edge Functions." src="assets/principles/1-light.svg" width="49%"></picture></a>
-<a href="https://mehmettalhairmak.me/work/social-engine/queue"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/principles/2-dark.svg"><img alt="§2. Keep slow work off the request path. Tested in Social Engine › BullMQ." src="assets/principles/2-light.svg" width="49%"></picture></a>
-<a href="https://mehmettalhairmak.me/work/rss-aggregator"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/principles/3-dark.svg"><img alt="§3. Separate concurrent fetching from live updates. Tested in RSS Aggregator." src="assets/principles/3-light.svg" width="49%"></picture></a>
-<a href="https://mehmettalhairmak.me/work/8thsense"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/principles/4-dark.svg"><img alt="§4. A frame budget is a real budget. Tested in 8thSense." src="assets/principles/4-light.svg" width="49%"></picture></a>
-<a href="https://mehmettalhairmak.me/work/8thsense"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/principles/5-dark.svg"><img alt="§5. Make the toolchain boring. Tested in 8thSense." src="assets/principles/5-light.svg" width="49%"></picture></a>
-<a href="https://mehmettalhairmak.me/work/bananaultra/r2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/principles/6-dark.svg"><img alt="§6. Reduce friction, then reduce cost. Tested in BananaUltra › Cloudflare R2." src="assets/principles/6-light.svg" width="49%"></picture></a>
+<a href="https://mehmettalhairmak.me/work/bananaultra/edge"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/principles/1-dark.svg"><img alt="Money and state change atomically, or not at all. Tested in BananaUltra › Edge Functions." src="assets/principles/1-light.svg" width="49%"></picture></a>
+<a href="https://mehmettalhairmak.me/work/social-engine/queue"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/principles/2-dark.svg"><img alt="Keep slow work off the request path. Tested in Social Engine › BullMQ." src="assets/principles/2-light.svg" width="49%"></picture></a>
+<a href="https://mehmettalhairmak.me/work/rss-aggregator"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/principles/3-dark.svg"><img alt="Separate concurrent fetching from live updates. Tested in RSS Aggregator." src="assets/principles/3-light.svg" width="49%"></picture></a>
+<a href="https://mehmettalhairmak.me/work/8thsense"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/principles/4-dark.svg"><img alt="A frame budget is a real budget. Tested in 8thSense." src="assets/principles/4-light.svg" width="49%"></picture></a>
+<a href="https://mehmettalhairmak.me/work/8thsense"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/principles/5-dark.svg"><img alt="Make the toolchain boring. Tested in 8thSense." src="assets/principles/5-light.svg" width="49%"></picture></a>
+<a href="https://mehmettalhairmak.me/work/bananaultra/r2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/principles/6-dark.svg"><img alt="Reduce friction, then reduce cost. Tested in BananaUltra › Cloudflare R2." src="assets/principles/6-light.svg" width="49%"></picture></a>
 </p>
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/section/writing-dark.svg"><img alt="04 Writing" src="assets/section/writing-light.svg" width="100%"></picture></p>
+## Writing
 
 <!-- WRITING:START -->
 <p>
@@ -61,8 +61,8 @@ I build backend services with Python and TypeScript, mobile apps with React Nati
 
 <p><a href="https://medium.com/@mehmetirmaakk"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chip/articles-dark.svg"><img alt="All articles on Medium" src="assets/chip/articles-light.svg" height="40"></picture></a></p>
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/section/bom-dark.svg"><img alt="05 Technologies" src="assets/section/bom-light.svg" width="100%"></picture></p>
+## Technologies
 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bom-dark.svg"><img alt="Bill of materials. Languages: TypeScript, JavaScript, Go, Python, Swift, Kotlin, SQL. Mobile &amp; web: React Native, Expo, EAS, React, Next.js, Zustand, Redux Toolkit, React Query, D3.js. Services: Node.js, Express, NestJS, Go (Gin), FastAPI. Messaging: RabbitMQ, BullMQ, WebSocket, Socket.IO, SQS, SNS. Data: PostgreSQL, MySQL, MongoDB, Redis, DynamoDB, ElasticSearch. AWS: IaC &amp; ops CDK, CloudFormation, CloudWatch; Compute Lambda, EC2, Amplify; APIs &amp; auth API Gateway, AppSync, Cognito; Storage S3, RDS, DynamoDB; Messaging SNS, SES. Cloud: Google Cloud Run, Terraform, Docker, Cloudflare R2. Platforms: Supabase, Firebase, Appwrite, RevenueCat, Sentry, Mixpanel." src="assets/bom-light.svg" width="100%"></picture></p>
 
-<p><a href="https://mehmettalhairmak.me"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg"><img alt="Full portfolio, architecture explorers and engineering notes at mehmettalhairmak.me. Press Cmd K on the site to jump anywhere." src="assets/footer-light.svg" width="100%"></picture></a></p>
+<p><a href="https://mehmettalhairmak.me"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg"><img alt="Visit the full portfolio at mehmettalhairmak.me." src="assets/footer-light.svg" width="100%"></picture></a></p>

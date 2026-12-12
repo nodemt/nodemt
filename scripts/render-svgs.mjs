@@ -3,7 +3,7 @@
 // usage: npm i --prefix scripts && node scripts/render-svgs.mjs
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { THEMES, PAD, esc, n, measure, wrap, delay, box, frame, svg, card, section, chip, writeAll, picture, ROOT } from "./lib.mjs";
+import { THEMES, PAD, esc, n, measure, wrap, delay, box, plate, svg, card, chip, writeAll, picture, ROOT } from "./lib.mjs";
 
 const SITE = "https://mehmettalhairmak.me";
 const NAME = "Mehmet Talha Irmak";
@@ -11,77 +11,54 @@ const ROLE = "Full Stack Software Developer";
 
 // ---------- hero ----------
 
-const SPAN = [
-  ["Device", "Swift · Kotlin · BLE"],
-  ["Mobile", "React Native · Expo"],
-  ["Web", "React · Next.js"],
-  ["Services", "Python · TypeScript · Go"],
-  ["Messaging", "RabbitMQ · BullMQ"],
-  ["Data & cloud", "PostgreSQL · AWS · GCP"],
-];
-
 const HERO_ALT =
   `${NAME}, ${ROLE} based in Türkiye. Backend services, mobile applications, and AWS infrastructure.`;
 
 function hero(t) {
-  const W = 1200, H = 580, R = W - PAD;
-  const size = 112, ls = -size * 0.055;
-  const headline = ["Mehmet Talha", "Irmak"];
-
-  // Title block, top right.
-  const tb = { x: 868, y: 150, w: R - 868, row: 48 };
-  if (PAD + Math.max(...headline.map((line) => measure(line, size, ls))) > tb.x - 24) throw new Error("headline runs into the title block");
-  const cell = (x, y, k, v, d) =>
-    `<g class="up" ${delay(d)}><text x="${x + 14}" y="${y + 18}" class="m" font-size="10" letter-spacing="1.5" fill="${t.muted}">${k}</text><text x="${x + 14}" y="${y + 38}" class="s" font-size="16" fill="${t.ink}">${esc(v)}</text></g>`;
-  const half = tb.x + tb.w / 2;
-  const titleBlock = `
-${box(tb.x, tb.y, tb.w, tb.row * 3, `class="draw" fill="none" stroke="${t.ink}" ${delay(0.6)}`)}
-<path d="M${tb.x} ${tb.y + tb.row}H${R}M${tb.x} ${tb.y + tb.row * 2}H${R}M${half} ${tb.y + tb.row * 2}v${tb.row}" pathLength="1" class="draw" fill="none" stroke="${t.ink}" stroke-opacity=".6" ${delay(0.9)}/>
-${cell(tb.x, tb.y, "FOCUS", "Backend · Cloud", 1.1)}
-<g class="pop" ${delay(1.6)}><circle cx="${R - 20}" cy="${tb.y + 24}" r="4" fill="${t.acc}"/><circle cx="${R - 20}" cy="${tb.y + 24}" r="4" fill="${t.acc}" class="pulse" ${delay(1.6)}/></g>
-${cell(tb.x, tb.y + tb.row, "EXPERIENCE", "4+ years", 1.2)}
-${cell(tb.x, tb.y + tb.row * 2, "LOCATION", "Türkiye", 1.3)}
-${cell(half, tb.y + tb.row * 2, "STATUS", "Open to work", 1.35)}`;
-
-  // Working-span ruler; a packet runs device → cloud and each station flashes as it passes.
-  const ry = 476, step = (R - PAD) / SPAN.length;
-  const drawStart = 1.0, drawDur = 1.2, loopStart = 2.6, period = 4, travel = 3;
-  const ticks = SPAN.map((_, i) => PAD + i * step).concat(R);
-  const tickEls = ticks
-    .map((x, i) => {
-      const d = drawStart + (drawDur * i) / SPAN.length;
-      return `<g class="pop" ${delay(d)}><path d="M${n(x)} ${ry - 7}v14" stroke="${t.ink}" stroke-width="1.5" class="flash" style="animation-delay:${n(loopStart + (travel * i) / SPAN.length)}s"/></g>`;
-    })
-    .join("");
-  const labels = SPAN.map(([label, tools], i) => {
-    const x = n(PAD + i * step + 10);
-    return `<g class="up" ${delay(drawStart + 0.15 + (drawDur * i) / SPAN.length)}><text x="${x}" y="${ry + 36}" class="s" font-size="19" font-weight="600" fill="${t.ink}">${esc(label)}</text><text x="${x}" y="${ry + 60}" class="m" font-size="12.5" fill="${t.muted}">${esc(tools)}</text></g>`;
+  const W = 1200, H = 455;
+  const availability = "Open to New Opportunities";
+  const availabilityW = Math.ceil(measure(availability, 17, 0, 1) + 46);
+  const route = [[0, 166], [0, 0], [102, 102], [204, 0], [204, 166]];
+  const dots = route.slice(1).flatMap(([endX, endY], i) => {
+    const [x, y] = route[i];
+    const steps = Math.round(Math.hypot(endX - x, endY - y) / 11);
+    return Array.from({ length: steps + 1 }, (_, j) => {
+      if (i > 0 && j === 0) return "";
+      return `<circle class="pop" ${delay(.18 + i * .15 + j * .012)} cx="${n(x + (endX - x) * j / steps)}" cy="${n(y + (endY - y) * j / steps)}" r="3.6"/>`;
+    });
   }).join("");
-
-  const css = `
-.flash{animation:flash ${period}s linear infinite}
-@keyframes flash{0%{stroke:${t.acc}}12%,100%{stroke:${t.ink}}}
-.pk{animation:pk ${period}s linear infinite}
-@keyframes pk{0%{transform:translateX(0);opacity:0}3%{opacity:1}${(travel / period) * 100}%{transform:translateX(${R - PAD}px);opacity:1}${(travel / period) * 100 + 6}%,100%{transform:translateX(${R - PAD}px);opacity:0}}
-.trail{stroke-dasharray:1;animation:trail ${period}s linear infinite}
-@keyframes trail{0%{stroke-dashoffset:1;opacity:1}${(travel / period) * 100}%{stroke-dashoffset:0;opacity:1}${(travel / period) * 100 + 12}%,100%{stroke-dashoffset:0;opacity:0}}
-@media (prefers-reduced-motion:reduce){.pk,.trail{display:none}}`;
-
-  const body = `${frame(t, W, H, 3)}
-<g class="up" ${delay(0.1)}><text x="${PAD}" y="78" class="m" font-size="16" fill="${t.muted}">Portfolio</text><text x="${R}" y="78" text-anchor="end" class="m" font-size="16" fill="${t.muted}">${esc(ROLE)}</text></g>
-<g class="s" font-size="${size}" font-weight="600" letter-spacing="${n(ls)}" fill="${t.ink}">
-<text x="${PAD}" y="236" class="up" ${delay(0.25)}>${esc(headline[0])}</text>
-<text x="${PAD}" y="350" class="up" ${delay(0.4)}>${esc(headline[1])}</text>
+  const body = `
+<defs>
+  <linearGradient id="background" x2="1" y2=".5">
+    <stop stop-color="${t.paper}"/><stop offset="1" stop-color="${t.canvas}"/>
+  </linearGradient>
+  <linearGradient id="name"><stop stop-color="${t.title}"/><stop offset="1" stop-color="${t.acc}"/></linearGradient>
+  <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+    <circle cx="7" cy="7" r="1.2" fill="${t.acc}" opacity=".22"/>
+  </pattern>
+  <radialGradient id="fade"><stop stop-color="#fff"/><stop offset=".61" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+  <mask id="dot-field"><rect x="780" y="57" width="376" height="343" fill="url(#fade)"/></mask>
+</defs>
+${plate(t, W, H, "url(#background)")}
+<g class="s">
+  <g class="up" ${delay(.08)}>
+    <rect x="60" y="54" width="${Math.ceil(measure(ROLE, 21, 0, 1) + 36)}" height="44" rx="22" fill="${t.soft}" stroke="${t.rule}"/>
+    <text x="78" y="82" font-size="21" font-weight="600" fill="${t.acc}">${esc(ROLE)}</text>
+  </g>
+  <g class="up" ${delay(.18)} font-size="89" font-weight="600" letter-spacing="-4" fill="url(#name)">
+    <text x="54" y="197">Mehmet Talha</text>
+    <text x="54" y="283">Irmak</text>
+  </g>
+  <g class="up" ${delay(.32)}>
+    <rect x="60" y="313" width="${availabilityW}" height="39" rx="10" fill="${t.surface}" stroke="${t.rule}"/>
+    <circle cx="77" cy="333" r="5" fill="${t.status}"/>
+    <text x="90" y="339" font-size="17" font-weight="600" fill="${t.ink}">${esc(availability)}</text>
+  </g>
+  <text x="60" y="400" class="up" ${delay(.42)} font-size="23" fill="${t.muted}">Backend services, mobile apps, and AWS infrastructure.</text>
 </g>
-${titleBlock}
-<g class="up m" font-size="14" fill="${t.muted}" ${delay(drawStart)}><text x="${PAD}" y="${ry - 22}">Working span</text><text x="${R}" y="${ry - 22}" text-anchor="end">device → cloud</text></g>
-<path d="M${PAD} ${ry}H${R}" pathLength="1" stroke="${t.ink}" stroke-width="1.5" class="draw" style="animation-delay:${drawStart}s;animation-duration:${drawDur}s"/>
-<path d="M${PAD} ${ry}H${R}" pathLength="1" stroke="${t.acc}" stroke-width="2.5" class="trail loop" ${delay(loopStart)}/>
-${tickEls}
-<g transform="translate(${PAD} ${ry})"><g class="pk loop" ${delay(loopStart)}><rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" fill="${t.acc}"/></g></g>
-${labels}`;
-
-  return svg({ W, H, css, body, label: HERO_ALT });
+<rect x="780" y="57" width="376" height="343" fill="url(#dots)" mask="url(#dot-field)"/>
+<g transform="translate(863 145)" fill="${t.acc}">${dots}</g>`;
+  return svg({ W, H, body, label: HERO_ALT });
 }
 
 // ---------- fig. 1: request path ----------
@@ -177,7 +154,7 @@ ${edge(xJobs, yBot, xJobs, data.y, true, 1.6)}${tag(xJobs + 10, 284, "persist", 
   const hits = HITS.map(([id, x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="${t.acc}" stroke-width="2.5" class="loop h-${id}"/>`).join("");
 
   const legendX = R - 7.2 * 5; // "async" in 12px Plex Mono is 5 × 7.2 wide
-  const body = `${frame(t, W, H, 2)}
+  const body = `${plate(t, W, H)}
 <g class="up m" font-size="14" fill="${t.muted}" ${delay(0.1)}>
 <text x="${PAD}" y="78" letter-spacing="1.5">FIG. 1 — THE SHAPE OF MOST THINGS I SHIP</text>
 <path d="M${legendX - 150} 73h28" stroke="${t.ink}" stroke-width="1.5"/><text x="${legendX - 114}" y="78" font-size="12">sync</text>
@@ -211,10 +188,10 @@ const PROJECTS = [
 ];
 
 const SYSTEMS = [
-  { no: "S1", repo: "social-engine-nest", name: "Social Engine", stack: "NestJS", explorer: true, desc: "NestJS social backend that keeps HTTP responses under 50ms." },
-  { no: "S2", repo: "realtime-messaging-api-node", name: "Realtime Messaging API", stack: "Node.js · Socket.IO", desc: "REST + Socket.IO messaging with presence, retries and scheduled messages." },
-  { no: "S3", repo: "rss-aggregator-go", name: "RSS Aggregator", stack: "Go", desc: "Concurrent Go scraper with a WebSocket push hub." },
-  { no: "S4", repo: "nestjs-media-guard", name: "Secure Media Guard", stack: "NestJS", desc: "NestJS microservice for authorised, multi-variant image delivery." },
+  { repo: "social-engine-nest", name: "Social Engine", stack: "NestJS", desc: "NestJS social backend that keeps HTTP responses under 50ms." },
+  { repo: "realtime-messaging-api-node", name: "Realtime Messaging API", stack: "Node.js · Socket.IO", desc: "REST + Socket.IO messaging with presence, retries and scheduled messages." },
+  { repo: "rss-aggregator-go", name: "RSS Aggregator", stack: "Go", desc: "Concurrent Go scraper with a WebSocket push hub." },
+  { repo: "nestjs-media-guard", name: "Secure Media Guard", stack: "NestJS", desc: "NestJS microservice for authorised, multi-variant image delivery." },
 ];
 
 const PRINCIPLES = [
@@ -226,29 +203,22 @@ const PRINCIPLES = [
   ["Reduce friction, then reduce cost.", "BananaUltra › Cloudflare R2", "/work/bananaultra/r2"],
 ];
 
-const pad2 = (i) => String(i).padStart(2, "0");
-
-function projectCard(t, p, i) {
-  const tags = [];
-  if (p.explorer) tags.push({ diamond: true, text: "ARCHITECTURE EXPLORER" });
-  if (p.basedOn) tags.push({ lead: "↳", text: `SHARES ${p.basedOn}'S ARCHITECTURE` });
-  const status = [p.period, p.archived && "archived", p.explorer && "explorable architecture on the site", p.basedOn && `shares project ${p.basedOn}'s architecture`].filter(Boolean).join("; ");
+function projectCard(t, p, i, art) {
   return card(t, {
-    W: i === 0 ? 1200 : 600, H: i === 0 ? undefined : 300,
-    no: `${pad2(i + 1)} / ${pad2(PROJECTS.length)}`, meta: p.period, title: p.name, desc: p.desc, tags,
-    link: p.path ?? `/work/${p.slug}`, archived: p.archived, label: `${pad2(i + 1)}. ${p.name}: ${p.desc} ${status}.`,
+    W: i === 0 ? 1200 : 600, H: 404, art,
+    meta: p.period, title: p.name, desc: p.desc,
+    action: "View Project", label: `${p.name}. ${p.desc} ${p.period}.`,
   });
 }
 
 const systemCard = (t, s) =>
   card(t, {
-    H: 280, no: s.no, meta: s.stack, title: s.name, titleSize: s.name.length > 16 ? 36 : 44, desc: s.desc,
-    tags: s.explorer ? [{ diamond: true, text: "EXPLORER ON THE SITE" }] : [],
-    link: `nodemt/${s.repo}`, label: `${s.no}. ${s.name}, ${s.stack}: ${s.desc} Source on GitHub at nodemt/${s.repo}.`,
+    H: 258, meta: s.stack, title: s.name, titleSize: s.name.length > 16 ? 36 : 42, desc: s.desc,
+    action: "View on GitHub", label: `${s.name}, ${s.stack}. ${s.desc}`,
   });
 
-const principleCard = (t, [text, where], i) =>
-  card(t, { H: 220, no: `§${i + 1}`, meta: "TESTED IN", title: text, titleSize: 28, link: where, label: `§${i + 1}. ${text} Tested in ${where}.` });
+const principleCard = (t, [text, where]) =>
+  card(t, { H: 206, meta: where, title: text, titleSize: 28, action: "View Example", label: `${text} Tested in ${where}.` });
 
 // ---------- bill of materials ----------
 
@@ -299,7 +269,7 @@ function billOfMaterials(t) {
     });
     const rule = r.i < rows.length - 1 ? `<path d="M${PAD} ${r.top + r.lines.length * lh + 20}H${R}" pathLength="1" stroke="${t.muted}" stroke-opacity=".35" class="draw" ${delay(d + 0.1)}/>` : "";
     return `<g class="up" ${delay(d)}>
-<text x="${col.item}" y="${r.base}" class="m" font-size="13" fill="${t.muted}">${pad2(r.i + 1)}</text>
+<text x="${col.item}" y="${r.base}" class="m" font-size="13" fill="${t.muted}">${String(r.i + 1).padStart(2, "0")}</text>
 <text x="${col.asm}" y="${r.base}" class="s" font-size="18" font-weight="600" fill="${t.ink}">${esc(r.asm)}</text>
 <g class="s" font-size="${size}" fill="${t.ink}">${parts.join("")}</g>
 <text x="${col.qty}" y="${r.base}" text-anchor="end" class="m" font-size="14" fill="${t.ink}">${r.qty}</text>
@@ -310,7 +280,7 @@ function billOfMaterials(t) {
     .map(([s, x, a]) => `<text x="${x}" y="${headY}" text-anchor="${a}">${s}</text>`).join("");
   const endD = 0.5 + rows.length * 0.09;
 
-  const body = `${frame(t, W, H, 4)}
+  const body = `${plate(t, W, H)}
 <g class="up m" font-size="11" letter-spacing="1.5" fill="${t.muted}" ${delay(0.15)}>${head}</g>
 <path d="M${PAD} ${headY + 14}H${R}" pathLength="1" stroke="${t.ink}" stroke-width="1.5" class="draw" ${delay(0.2)}/>
 ${rowEls}
@@ -322,47 +292,28 @@ ${rowEls}
 
 // ---------- footer: a drawing's title block ----------
 
-const FOOTER_ALT = "Full portfolio, architecture explorers and engineering notes at mehmettalhairmak.me. Press Cmd K on the site to jump anywhere.";
+const FOOTER_ALT = "Visit the full portfolio at mehmettalhairmak.me.";
 
 function footer(t) {
-  const W = 1200, H = 200, R = W - PAD, top = 40, h = 88;
-  const cells = [[PAD, 600], [660, 160], [820, 160], [980, R - 980]];
-  const small = (x, y, s) => `<text x="${x + 16}" y="${y}" class="m" font-size="10" letter-spacing="1.5" fill="${t.muted}">${s}</text>`;
-  const body = `
-<rect width="${W}" height="${H}" fill="${t.paper}"/>
-${box(PAD, top, R - PAD, h, `class="draw" fill="none" stroke="${t.ink}" stroke-width="1.5" ${delay(0.1)}`)}
-<path d="${cells.slice(1).map(([x]) => `M${x} ${top}v${h}`).join("")}" pathLength="1" stroke="${t.ink}" class="draw" ${delay(0.4)}/>
-<g class="up" ${delay(0.6)}>
-${small(PAD, top + 26, "FULL PORTFOLIO · ARCHITECTURE EXPLORERS · NOTES")}
-<text x="${PAD + 16}" y="${top + 66}" class="s" font-size="32" font-weight="600" letter-spacing="-1" fill="${t.ink}">mehmettalhairmak.me <tspan fill="${t.acc}">↗</tspan></text>
-${small(660, top + 26, "DRAWN BY")}<text x="676" y="${top + 62}" class="s" font-size="18" fill="${t.ink}">M. T. Irmak</text>
-${small(820, top + 26, "SHEET")}<text x="836" y="${top + 62}" class="s" font-size="18" fill="${t.ink}">05 of 05</text>
-${small(980, top + 26, "REV")}<text x="996" y="${top + 62}" class="s" font-size="18" fill="${t.ink}">2026.10</text>
-</g>
-<text x="${PAD}" y="${top + h + 34}" class="m up" font-size="13" fill="${t.muted}" ${delay(0.8)}>Press Cmd K on the site to jump anywhere.</text>`;
+  const W = 1200, H = 140;
+  const body = `${plate(t, W, H)}
+<g class="s" font-weight="600">
+  <text x="34" y="57" font-size="19" fill="${t.muted}">Full Portfolio</text>
+  <text x="34" y="96" font-size="29" fill="${t.ink}">mehmettalhairmak.me</text>
+  <text x="1160" y="87" text-anchor="end" font-size="32" fill="${t.acc}">↗</text>
+</g>`;
   return svg({ W, H, body, label: FOOTER_ALT });
 }
 
-// ---------- README ----------
-
-const SECTIONS = {
-  work: { no: "01", title: "Projects", note: "independent and professional work" },
-  systems: { no: "02", title: "Open-source systems", note: "github.com/nodemt" },
-  approach: { no: "03", title: "Engineering approach", note: "examples from my projects" },
-  writing: { no: "04", title: "Writing", note: "latest on Medium" },
-  bom: { no: "05", title: "Technologies", note: `${BOM.length} assemblies · ${BOM_TOTAL} parts` },
-};
 const CHIPS = {
-  site: { text: "mehmettalhairmak.me", solid: true, href: SITE },
-  resume: { text: "Download CV", href: `${SITE}/Mehmet-Talha-Irmak-CV.pdf` },
+  site: { text: "Portfolio", href: SITE },
+  resume: { text: "Download CV", icon: "↓", solid: true, href: `${SITE}/Mehmet-Talha-Irmak-CV.pdf` },
   linkedin: { text: "LinkedIn", href: "https://linkedin.com/in/mehmettalhairmak" },
-  medium: { text: "Medium", href: "https://medium.com/@mehmetirmaakk" },
   email: { text: "mtalhairmak@gmail.com", href: "mailto:mtalhairmak@gmail.com" },
   articles: { text: "All articles on Medium", href: "https://medium.com/@mehmetirmaakk" },
 };
 
 const a = (href, inner) => `<a href="${href}">${inner}</a>`;
-const head = (key) => `<p>${picture(`assets/section/${key}`, `${SECTIONS[key].no} ${SECTIONS[key].title}`)}</p>`;
 const chipLink = (key) => a(CHIPS[key].href, picture(`assets/chip/${key}`, CHIPS[key].text, 'height="40"'));
 
 async function readme() {
@@ -382,36 +333,35 @@ I build backend services with Python and TypeScript, mobile apps with React Nati
 
 **Open to Full Stack, Backend, and Mobile Developer roles** in İstanbul, Kocaeli, and remotely. Available to start immediately.
 
-${head("work")}
+## Projects
 
 <p>
-${PROJECTS.map((p, i) => {
-  const status = [p.period, p.archived && "archived", p.explorer && "explorable architecture on the site", p.basedOn && `shares project ${p.basedOn}'s architecture`].filter(Boolean).join("; ");
-  return a(`${SITE}${p.path ?? `/work/${p.slug}`}`, picture(`assets/work/${p.slug}`, `${pad2(i + 1)}. ${p.name}: ${p.desc} ${status}.`, `width="${i === 0 ? "98.5%" : "49%"}"`));
-}).join("\n")}
+${PROJECTS.map((p, i) =>
+  a(`${SITE}${p.path ?? `/work/${p.slug}`}`, picture(`assets/work/${p.slug}`, `${p.name}. ${p.desc} ${p.period}.`, `width="${i === 0 ? "98.5%" : "49%"}"`))
+).join("\n")}
 </p>
 
-${head("systems")}
+## Open-source Systems
 
 <p>
-${SYSTEMS.map((s) => a(`https://github.com/nodemt/${s.repo}`, picture(`assets/systems/${s.repo}`, `${s.no}. ${s.name}, ${s.stack}: ${s.desc}`, 'width="49%"'))).join("\n")}
+${SYSTEMS.map((s) => a(`https://github.com/nodemt/${s.repo}`, picture(`assets/systems/${s.repo}`, `${s.name}, ${s.stack}. ${s.desc}`, 'width="49%"'))).join("\n")}
 </p>
 
-${head("approach")}
+## Engineering Approach
 
 <p>${picture("assets/fig-request-path", FIG_ALT)}</p>
 
 <p>
-${PRINCIPLES.map(([text, where, path], i) => a(`${SITE}${path}`, picture(`assets/principles/${i + 1}`, `§${i + 1}. ${text} Tested in ${where}.`, 'width="49%"'))).join("\n")}
+${PRINCIPLES.map(([text, where, path], i) => a(`${SITE}${path}`, picture(`assets/principles/${i + 1}`, `${text} Tested in ${where}.`, 'width="49%"'))).join("\n")}
 </p>
 
-${head("writing")}
+## Writing
 
 ${writing}
 
 <p>${chipLink("articles")}</p>
 
-${head("bom")}
+## Technologies
 
 <p>${picture("assets/bom", BOM_ALT)}</p>
 
@@ -421,6 +371,12 @@ ${head("bom")}
 
 // ---------- render ----------
 
+const artwork = await Promise.all(PROJECTS.map(async ({ slug }) => {
+  const vector = slug === "dotquit" || slug === "primeclass";
+  const ext = vector ? "svg" : "webp";
+  const data = await readFile(join(ROOT, "assets", "project-art", `${slug}.${ext}`));
+  return `data:image/${vector ? "svg+xml" : "webp"};base64,${data.toString("base64")}`;
+}));
 const files = [];
 for (const [name, t] of Object.entries(THEMES)) {
   const out = async (base, render) => files.push([`assets/${base}-${name}.svg`, await render]);
@@ -428,10 +384,9 @@ for (const [name, t] of Object.entries(THEMES)) {
   await out("fig-request-path", requestPath(t));
   await out("bom", billOfMaterials(t));
   await out("footer", footer(t));
-  for (const [i, p] of PROJECTS.entries()) await out(`work/${p.slug}`, projectCard(t, p, i));
+  for (const [i, p] of PROJECTS.entries()) await out(`work/${p.slug}`, projectCard(t, p, i, artwork[i]));
   for (const s of SYSTEMS) await out(`systems/${s.repo}`, systemCard(t, s));
-  for (const [i, pr] of PRINCIPLES.entries()) await out(`principles/${i + 1}`, principleCard(t, pr, i));
-  for (const [key, s] of Object.entries(SECTIONS)) await out(`section/${key}`, section(t, s));
+  for (const [i, pr] of PRINCIPLES.entries()) await out(`principles/${i + 1}`, principleCard(t, pr));
   for (const [key, c] of Object.entries(CHIPS)) await out(`chip/${key}`, chip(t, c));
 }
 await writeAll(files);

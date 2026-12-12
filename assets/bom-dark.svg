@@ -15,61 +15,57 @@
 @keyframes stamp{from{opacity:0;transform:scale(1.8)}}
 .loop{opacity:0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
-
-<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#EFEBE3" stroke-opacity=".05"/></pattern>
-<rect width="1200" height="662" fill="#151513"/>
-<rect x="20" y="20" width="1160" height="622" fill="url(#grid)" stroke="#9A958B" stroke-opacity=".55"/>
-<g class="m" font-size="9" fill="#9A958B" stroke="#9A958B" stroke-opacity=".55" opacity=".8"><text x="116.67" y="14" text-anchor="middle">1</text><text x="116.67" y="656" text-anchor="middle">1</text><text x="310" y="14" text-anchor="middle">2</text><text x="310" y="656" text-anchor="middle">2</text><path d="M213.33 20v6M213.33 642v-6"/><text x="503.33" y="14" text-anchor="middle">3</text><text x="503.33" y="656" text-anchor="middle">3</text><path d="M406.67 20v6M406.67 642v-6"/><text x="696.67" y="14" text-anchor="middle">4</text><text x="696.67" y="656" text-anchor="middle">4</text><path d="M600 20v6M600 642v-6"/><text x="890" y="14" text-anchor="middle">5</text><text x="890" y="656" text-anchor="middle">5</text><path d="M793.33 20v6M793.33 642v-6"/><text x="1083.33" y="14" text-anchor="middle">6</text><text x="1083.33" y="656" text-anchor="middle">6</text><path d="M986.67 20v6M986.67 642v-6"/><text x="10" y="101.25" text-anchor="middle">A</text><text x="1190" y="101.25" text-anchor="middle">A</text><text x="10" y="256.75" text-anchor="middle">B</text><text x="1190" y="256.75" text-anchor="middle">B</text><text x="10" y="412.25" text-anchor="middle">C</text><text x="1190" y="412.25" text-anchor="middle">C</text><text x="10" y="567.75" text-anchor="middle">D</text><text x="1190" y="567.75" text-anchor="middle">D</text></g>
-<g class="up m" font-size="11" letter-spacing="1.5" fill="#9A958B" style="animation-delay:0.15s"><text x="60" y="84" text-anchor="start">ITEM</text><text x="132" y="84" text-anchor="start">ASSEMBLY</text><text x="380" y="84" text-anchor="start">PARTS</text><text x="1140" y="84" text-anchor="end">QTY</text></g>
-<path d="M60 98H1140" pathLength="1" stroke="#EFEBE3" stroke-width="1.5" class="draw" style="animation-delay:0.2s"/>
+<rect x="1" y="1" width="1198" height="660" rx="23" fill="#10223c" stroke="#2c476b" stroke-width="2"/>
+<g class="up m" font-size="11" letter-spacing="1.5" fill="#9fb6d5" style="animation-delay:0.15s"><text x="60" y="84" text-anchor="start">ITEM</text><text x="132" y="84" text-anchor="start">ASSEMBLY</text><text x="380" y="84" text-anchor="start">PARTS</text><text x="1140" y="84" text-anchor="end">QTY</text></g>
+<path d="M60 98H1140" pathLength="1" stroke="#edf5ff" stroke-width="1.5" class="draw" style="animation-delay:0.2s"/>
 <g class="up" style="animation-delay:0.4s">
-<text x="60" y="130" class="m" font-size="13" fill="#9A958B">01</text>
-<text x="132" y="130" class="s" font-size="18" font-weight="600" fill="#EFEBE3">Languages</text>
-<g class="s" font-size="16" fill="#EFEBE3"><text x="380" y="130">TypeScript · JavaScript · Go · Python · Swift · Kotlin · SQL</text></g>
-<text x="1140" y="130" text-anchor="end" class="m" font-size="14" fill="#EFEBE3">7</text>
-</g><path d="M60 146H1140" pathLength="1" stroke="#9A958B" stroke-opacity=".35" class="draw" style="animation-delay:0.5s"/>
+<text x="60" y="130" class="m" font-size="13" fill="#9fb6d5">01</text>
+<text x="132" y="130" class="s" font-size="18" font-weight="600" fill="#edf5ff">Languages</text>
+<g class="s" font-size="16" fill="#edf5ff"><text x="380" y="130">TypeScript · JavaScript · Go · Python · Swift · Kotlin · SQL</text></g>
+<text x="1140" y="130" text-anchor="end" class="m" font-size="14" fill="#edf5ff">7</text>
+</g><path d="M60 146H1140" pathLength="1" stroke="#9fb6d5" stroke-opacity=".35" class="draw" style="animation-delay:0.5s"/>
 <g class="up" style="animation-delay:0.49s">
-<text x="60" y="176" class="m" font-size="13" fill="#9A958B">02</text>
-<text x="132" y="176" class="s" font-size="18" font-weight="600" fill="#EFEBE3">Mobile &amp; web</text>
-<g class="s" font-size="16" fill="#EFEBE3"><text x="380" y="176">React Native · Expo · EAS · React · Next.js · Zustand · Redux Toolkit · React Query · D3.js</text></g>
-<text x="1140" y="176" text-anchor="end" class="m" font-size="14" fill="#EFEBE3">9</text>
-</g><path d="M60 192H1140" pathLength="1" stroke="#9A958B" stroke-opacity=".35" class="draw" style="animation-delay:0.59s"/>
+<text x="60" y="176" class="m" font-size="13" fill="#9fb6d5">02</text>
+<text x="132" y="176" class="s" font-size="18" font-weight="600" fill="#edf5ff">Mobile &amp; web</text>
+<g class="s" font-size="16" fill="#edf5ff"><text x="380" y="176">React Native · Expo · EAS · React · Next.js · Zustand · Redux Toolkit · React Query · D3.js</text></g>
+<text x="1140" y="176" text-anchor="end" class="m" font-size="14" fill="#edf5ff">9</text>
+</g><path d="M60 192H1140" pathLength="1" stroke="#9fb6d5" stroke-opacity=".35" class="draw" style="animation-delay:0.59s"/>
 <g class="up" style="animation-delay:0.58s">
-<text x="60" y="222" class="m" font-size="13" fill="#9A958B">03</text>
-<text x="132" y="222" class="s" font-size="18" font-weight="600" fill="#EFEBE3">Services</text>
-<g class="s" font-size="16" fill="#EFEBE3"><text x="380" y="222">Node.js · Express · NestJS · Go (Gin) · FastAPI</text></g>
-<text x="1140" y="222" text-anchor="end" class="m" font-size="14" fill="#EFEBE3">5</text>
-</g><path d="M60 238H1140" pathLength="1" stroke="#9A958B" stroke-opacity=".35" class="draw" style="animation-delay:0.68s"/>
+<text x="60" y="222" class="m" font-size="13" fill="#9fb6d5">03</text>
+<text x="132" y="222" class="s" font-size="18" font-weight="600" fill="#edf5ff">Services</text>
+<g class="s" font-size="16" fill="#edf5ff"><text x="380" y="222">Node.js · Express · NestJS · Go (Gin) · FastAPI</text></g>
+<text x="1140" y="222" text-anchor="end" class="m" font-size="14" fill="#edf5ff">5</text>
+</g><path d="M60 238H1140" pathLength="1" stroke="#9fb6d5" stroke-opacity=".35" class="draw" style="animation-delay:0.68s"/>
 <g class="up" style="animation-delay:0.67s">
-<text x="60" y="268" class="m" font-size="13" fill="#9A958B">04</text>
-<text x="132" y="268" class="s" font-size="18" font-weight="600" fill="#EFEBE3">Messaging</text>
-<g class="s" font-size="16" fill="#EFEBE3"><text x="380" y="268">RabbitMQ · BullMQ · WebSocket · Socket.IO · SQS · SNS</text></g>
-<text x="1140" y="268" text-anchor="end" class="m" font-size="14" fill="#EFEBE3">6</text>
-</g><path d="M60 284H1140" pathLength="1" stroke="#9A958B" stroke-opacity=".35" class="draw" style="animation-delay:0.77s"/>
+<text x="60" y="268" class="m" font-size="13" fill="#9fb6d5">04</text>
+<text x="132" y="268" class="s" font-size="18" font-weight="600" fill="#edf5ff">Messaging</text>
+<g class="s" font-size="16" fill="#edf5ff"><text x="380" y="268">RabbitMQ · BullMQ · WebSocket · Socket.IO · SQS · SNS</text></g>
+<text x="1140" y="268" text-anchor="end" class="m" font-size="14" fill="#edf5ff">6</text>
+</g><path d="M60 284H1140" pathLength="1" stroke="#9fb6d5" stroke-opacity=".35" class="draw" style="animation-delay:0.77s"/>
 <g class="up" style="animation-delay:0.76s">
-<text x="60" y="314" class="m" font-size="13" fill="#9A958B">05</text>
-<text x="132" y="314" class="s" font-size="18" font-weight="600" fill="#EFEBE3">Data</text>
-<g class="s" font-size="16" fill="#EFEBE3"><text x="380" y="314">PostgreSQL · MySQL · MongoDB · Redis · DynamoDB · ElasticSearch</text></g>
-<text x="1140" y="314" text-anchor="end" class="m" font-size="14" fill="#EFEBE3">6</text>
-</g><path d="M60 330H1140" pathLength="1" stroke="#9A958B" stroke-opacity=".35" class="draw" style="animation-delay:0.86s"/>
+<text x="60" y="314" class="m" font-size="13" fill="#9fb6d5">05</text>
+<text x="132" y="314" class="s" font-size="18" font-weight="600" fill="#edf5ff">Data</text>
+<g class="s" font-size="16" fill="#edf5ff"><text x="380" y="314">PostgreSQL · MySQL · MongoDB · Redis · DynamoDB · ElasticSearch</text></g>
+<text x="1140" y="314" text-anchor="end" class="m" font-size="14" fill="#edf5ff">6</text>
+</g><path d="M60 330H1140" pathLength="1" stroke="#9fb6d5" stroke-opacity=".35" class="draw" style="animation-delay:0.86s"/>
 <g class="up" style="animation-delay:0.85s">
-<text x="60" y="360" class="m" font-size="13" fill="#9A958B">06</text>
-<text x="132" y="360" class="s" font-size="18" font-weight="600" fill="#EFEBE3">AWS</text>
-<g class="s" font-size="16" fill="#EFEBE3"><text x="380" y="360" class="m" font-size="11" letter-spacing="1" fill="#9A958B">IAC &amp; OPS</text><text x="500" y="360">CDK · CloudFormation · CloudWatch</text><text x="380" y="386" class="m" font-size="11" letter-spacing="1" fill="#9A958B">COMPUTE</text><text x="500" y="386">Lambda · EC2 · Amplify</text><text x="380" y="412" class="m" font-size="11" letter-spacing="1" fill="#9A958B">APIS &amp; AUTH</text><text x="500" y="412">API Gateway · AppSync · Cognito</text><text x="380" y="438" class="m" font-size="11" letter-spacing="1" fill="#9A958B">STORAGE</text><text x="500" y="438">S3 · RDS · DynamoDB</text><text x="380" y="464" class="m" font-size="11" letter-spacing="1" fill="#9A958B">MESSAGING</text><text x="500" y="464">SNS · SES</text></g>
-<text x="1140" y="360" text-anchor="end" class="m" font-size="14" fill="#EFEBE3">14</text>
-</g><path d="M60 480H1140" pathLength="1" stroke="#9A958B" stroke-opacity=".35" class="draw" style="animation-delay:0.95s"/>
+<text x="60" y="360" class="m" font-size="13" fill="#9fb6d5">06</text>
+<text x="132" y="360" class="s" font-size="18" font-weight="600" fill="#edf5ff">AWS</text>
+<g class="s" font-size="16" fill="#edf5ff"><text x="380" y="360" class="m" font-size="11" letter-spacing="1" fill="#9fb6d5">IAC &amp; OPS</text><text x="500" y="360">CDK · CloudFormation · CloudWatch</text><text x="380" y="386" class="m" font-size="11" letter-spacing="1" fill="#9fb6d5">COMPUTE</text><text x="500" y="386">Lambda · EC2 · Amplify</text><text x="380" y="412" class="m" font-size="11" letter-spacing="1" fill="#9fb6d5">APIS &amp; AUTH</text><text x="500" y="412">API Gateway · AppSync · Cognito</text><text x="380" y="438" class="m" font-size="11" letter-spacing="1" fill="#9fb6d5">STORAGE</text><text x="500" y="438">S3 · RDS · DynamoDB</text><text x="380" y="464" class="m" font-size="11" letter-spacing="1" fill="#9fb6d5">MESSAGING</text><text x="500" y="464">SNS · SES</text></g>
+<text x="1140" y="360" text-anchor="end" class="m" font-size="14" fill="#edf5ff">14</text>
+</g><path d="M60 480H1140" pathLength="1" stroke="#9fb6d5" stroke-opacity=".35" class="draw" style="animation-delay:0.95s"/>
 <g class="up" style="animation-delay:0.94s">
-<text x="60" y="510" class="m" font-size="13" fill="#9A958B">07</text>
-<text x="132" y="510" class="s" font-size="18" font-weight="600" fill="#EFEBE3">Cloud</text>
-<g class="s" font-size="16" fill="#EFEBE3"><text x="380" y="510">Google Cloud Run · Terraform · Docker · Cloudflare R2</text></g>
-<text x="1140" y="510" text-anchor="end" class="m" font-size="14" fill="#EFEBE3">4</text>
-</g><path d="M60 526H1140" pathLength="1" stroke="#9A958B" stroke-opacity=".35" class="draw" style="animation-delay:1.04s"/>
+<text x="60" y="510" class="m" font-size="13" fill="#9fb6d5">07</text>
+<text x="132" y="510" class="s" font-size="18" font-weight="600" fill="#edf5ff">Cloud</text>
+<g class="s" font-size="16" fill="#edf5ff"><text x="380" y="510">Google Cloud Run · Terraform · Docker · Cloudflare R2</text></g>
+<text x="1140" y="510" text-anchor="end" class="m" font-size="14" fill="#edf5ff">4</text>
+</g><path d="M60 526H1140" pathLength="1" stroke="#9fb6d5" stroke-opacity=".35" class="draw" style="animation-delay:1.04s"/>
 <g class="up" style="animation-delay:1.03s">
-<text x="60" y="556" class="m" font-size="13" fill="#9A958B">08</text>
-<text x="132" y="556" class="s" font-size="18" font-weight="600" fill="#EFEBE3">Platforms</text>
-<g class="s" font-size="16" fill="#EFEBE3"><text x="380" y="556">Supabase · Firebase · Appwrite · RevenueCat · Sentry · Mixpanel</text></g>
-<text x="1140" y="556" text-anchor="end" class="m" font-size="14" fill="#EFEBE3">6</text>
+<text x="60" y="556" class="m" font-size="13" fill="#9fb6d5">08</text>
+<text x="132" y="556" class="s" font-size="18" font-weight="600" fill="#edf5ff">Platforms</text>
+<g class="s" font-size="16" fill="#edf5ff"><text x="380" y="556">Supabase · Firebase · Appwrite · RevenueCat · Sentry · Mixpanel</text></g>
+<text x="1140" y="556" text-anchor="end" class="m" font-size="14" fill="#edf5ff">6</text>
 </g>
-<path d="M60 572H1140M60 576H1140" stroke="#EFEBE3" class="up" style="animation-delay:1.22s"/>
-<g class="up" style="animation-delay:1.32s"><text x="132" y="606" class="m" font-size="11" letter-spacing="1.5" fill="#9A958B">TOTAL, 8 ASSEMBLIES</text><text x="1140" y="606" text-anchor="end" class="m" font-size="14" fill="#E2592B">57</text></g>
+<path d="M60 572H1140M60 576H1140" stroke="#edf5ff" class="up" style="animation-delay:1.22s"/>
+<g class="up" style="animation-delay:1.32s"><text x="132" y="606" class="m" font-size="11" letter-spacing="1.5" fill="#9fb6d5">TOTAL, 8 ASSEMBLIES</text><text x="1140" y="606" text-anchor="end" class="m" font-size="14" fill="#58a6ff">57</text></g>
 </svg>

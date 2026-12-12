@@ -32,14 +32,15 @@ function titleLines(title, size, maxWidth) {
 }
 
 function row(t, p, i) {
-  const W = 1200, H = 112, X = 210, size = 24, lh = 30;
-  const lines = titleLines(p.title, size, 1100 - X);
-  const y0 = H / 2 + 8 - ((lines.length - 1) * lh) / 2;
+  const W = 1200, H = 126, X = 38, size = 26, lh = 29;
+  const lines = titleLines(p.title, size, 1090 - X);
   const body = `${plate(t, W, H)}
-<g class="up m" ${delay(0.1 + i * 0.08)}><text x="48" y="${H / 2 - 4}" font-size="13" fill="${t.acc}">${String(i + 1).padStart(2, "0")}</text><text x="48" y="${H / 2 + 18}" font-size="14" fill="${t.muted}">${esc(p.date)}</text></g>
-<path d="M180 32V${H - 32}" stroke="${t.muted}" stroke-opacity=".5" class="up" ${delay(0.2 + i * 0.08)}/>
-<g class="up s" font-size="${size}" font-weight="600" letter-spacing="-.5" fill="${t.ink}" ${delay(0.25 + i * 0.08)}>${lines.map((l, j) => `<text x="${X}" y="${n(y0 + j * lh)}">${esc(l)}</text>`).join("")}</g>
-<text x="1152" y="${H / 2 + 9}" text-anchor="end" class="m pop" font-size="26" fill="${t.acc}" ${delay(0.5 + i * 0.08)}>↗</text>`;
+<g class="up s" ${delay(.1 + i * .08)}>
+  <text x="${X}" y="37" font-size="16" fill="${t.muted}">${esc(p.date)}</text>
+  <g font-size="${size}" font-weight="600" letter-spacing="-.5" fill="${t.ink}">${lines.map((l, j) =>
+    `<text x="${X}" y="${n(72 + j * lh)}">${esc(l)}</text>`).join("")}</g>
+  <text x="1156" y="72" text-anchor="end" font-size="27" fill="${t.acc}">↗</text>
+</g>`;
   return svg({ W, H, body, label: `${p.title} (${p.date})` });
 }
 

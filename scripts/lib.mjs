@@ -20,8 +20,16 @@ for (const f of FONTS) {
 }
 
 export const THEMES = {
-  light: { paper: "#EFEBE3", ink: "#151513", muted: "#6E6A61", acc: "#B83D17" },
-  dark: { paper: "#151513", ink: "#EFEBE3", muted: "#9A958B", acc: "#E2592B" },
+  light: {
+    paper: "#f4f8ff", surface: "#ffffff", canvas: "#e2edff", rule: "#bed1ea",
+    ink: "#122641", muted: "#4b6280", acc: "#0969da", soft: "#dceaff", action: "#0969da",
+    title: "#1f4683", status: "#1a7f37",
+  },
+  dark: {
+    paper: "#091425", surface: "#10223c", canvas: "#102746", rule: "#2c476b",
+    ink: "#edf5ff", muted: "#9fb6d5", acc: "#58a6ff", soft: "#173961", action: "#1f6feb",
+    title: "#d0e6ff", status: "#3fb950",
+  },
 };
 
 export const PAD = 60;
@@ -68,40 +76,9 @@ export const delay = (s) => `style="animation-delay:${n(s)}s"`;
 // A closed path rather than <rect>, so pathLength-based draw-in works in every engine.
 export const box = (x, y, w, h, attrs = "") => `<path d="M${x} ${y}h${w}v${h}h${-w}Z" pathLength="1" ${attrs}/>`;
 
-const grid = (t) =>
-  `<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="${t.ink}" stroke-opacity=".05"/></pattern>`;
-
-// Drafting-sheet frame: paper, faint grid, inset border with zone numbers and letters.
-export function frame(t, W, H, rows) {
-  const inset = 20, cols = 6;
-  const zones = [];
-  for (let i = 0; i < cols; i++) {
-    const x = inset + ((W - 2 * inset) * (i + 0.5)) / cols;
-    zones.push(`<text x="${n(x)}" y="14" text-anchor="middle">${i + 1}</text>`, `<text x="${n(x)}" y="${H - 6}" text-anchor="middle">${i + 1}</text>`);
-    if (i) {
-      const bx = n(inset + ((W - 2 * inset) * i) / cols);
-      zones.push(`<path d="M${bx} ${inset}v6M${bx} ${H - inset}v-6"/>`);
-    }
-  }
-  for (let i = 0; i < rows; i++) {
-    const y = n(inset + ((H - 2 * inset) * (i + 0.5)) / rows + 3.5);
-    const letter = String.fromCharCode(65 + i);
-    zones.push(`<text x="10" y="${y}" text-anchor="middle">${letter}</text>`, `<text x="${W - 10}" y="${y}" text-anchor="middle">${letter}</text>`);
-  }
-  return `
-${grid(t)}
-<rect width="${W}" height="${H}" fill="${t.paper}"/>
-<rect x="${inset}" y="${inset}" width="${W - 2 * inset}" height="${H - 2 * inset}" fill="url(#grid)" stroke="${t.muted}" stroke-opacity=".55"/>
-<g class="m" font-size="9" fill="${t.muted}" stroke="${t.muted}" stroke-opacity=".55" opacity=".8">${zones.join("")}</g>`;
-}
-
-// Lighter frame for cards and strips: paper, grid, a single inset border that draws in.
-export function plate(t, W, H, inset = 12) {
-  return `
-${grid(t)}
-<rect width="${W}" height="${H}" fill="${t.paper}"/>
-<rect x="${inset}" y="${inset}" width="${W - 2 * inset}" height="${H - 2 * inset}" fill="url(#grid)"/>
-${box(inset, inset, W - 2 * inset, H - 2 * inset, `class="draw" fill="none" stroke="${t.muted}" stroke-opacity=".7" ${delay(0)}`)}`;
+// Rounded surfaces shared by cards, writing rows, and diagram panels.
+export function plate(t, W, H, fill = t.surface) {
+  return `<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="23" fill="${fill}" stroke="${t.rule}" stroke-width="2"/>`;
 }
 
 export async function svg({ W, H, label, css = "", body }) {
@@ -122,67 +99,55 @@ ${body}
 `;
 }
 
-// Card: index and meta on top, a title (wrapped), optional description, and a footer with tags and
-// where the card links to. Half cards are 600 wide and full cards 1200, so both draw at one scale.
-export function card(t, o) {
-  const { W = 600, no, meta = "", title, titleSize = 44, desc, tags = [], link, archived } = o;
-  const P = 36, R = W - P, lh = 26, titleLh = n(titleSize * 1.12);
-  const titleLs = -titleSize * 0.03;
-  const titleLines = wrap(title.split(" "), titleSize, R - P - (archived ? 170 : 0), " ", 1);
-  const titleY = 74 + titleSize;
-  const descY = titleY + (titleLines.length - 1) * titleLh + 42;
-  const descLines = desc ? wrap(desc.split(" "), 18, W - 2 * P) : [];
-  const H = o.H ?? (descLines.length ? descY + (descLines.length - 1) * lh : titleY + (titleLines.length - 1) * titleLh) + 96;
-  const footY = H - 38;
-  const lastInk = descLines.length ? descY + (descLines.length - 1) * lh : titleY + (titleLines.length - 1) * titleLh;
-  if (lastInk > footY - 44) throw new Error(`card "${title}" is too tall for H=${H}`);
+// Embed artwork so the SVG works as a standalone GitHub image.
+export function card(t, { W = 600, H = 230, meta, title, titleSize = 42, desc, action, art, label }) {
+  const P = 30, R = W - P, artH = art ? 146 : 0;
+  const metaSize = 16;
+  const pillW = Math.ceil(measure(meta, metaSize, 0, 1) + 26);
+  const titleY = artH + 106;
+  const titleLines = wrap(title.split(" "), titleSize, R - P);
+  const descY = titleY + (titleLines.length - 1) * (titleSize + 5) + 34;
+  const descLines = desc ? wrap(desc.split(" "), 20, R - P) : [];
+  const footerY = H - 30;
+  const lastInk = descLines.length ? descY + (descLines.length - 1) * 26 : descY - 34;
+  if (lastInk > footerY - 22) throw new Error(`card "${title}" is too tall for H=${H}`);
 
-  const stamp = archived
-    ? `<g transform="translate(${R - 78} ${titleY - 14}) rotate(-7)"><g class="stamp" ${delay(1.0)}><rect x="-70" y="-17" width="140" height="34" fill="none" stroke="${t.acc}" stroke-width="2"/><rect x="-65" y="-12" width="130" height="24" fill="none" stroke="${t.acc}" stroke-opacity=".5"/><text y="5" text-anchor="middle" class="m" font-size="13" letter-spacing="3" fill="${t.acc}">ARCHIVED</text></g></g>`
-    : "";
+  const artwork = art ? `
+<defs>
+  <clipPath id="card"><rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="22"/></clipPath>
+  <radialGradient id="art"><stop stop-color="${t.acc}" stop-opacity=".22"/><stop offset="1" stop-color="${t.acc}" stop-opacity="0"/></radialGradient>
+</defs>
+<g clip-path="url(#card)">
+  <rect width="${W}" height="${artH}" fill="${t.canvas}"/>
+  <rect width="${W}" height="${artH}" fill="url(#art)"/>
+  <image href="${art}" x="${(W - 242) / 2}" y="18" width="242" height="110"/>
+</g>` : "";
 
-  // Tags: ◆ is drawn (the fonts have no glyph for it); anything else is mono text with an accent lead.
-  let tx = P;
-  const tagEls = tags.map(({ diamond, lead, text }) => {
-    let el = "";
-    if (diamond) {
-      el = `<rect x="${tx}" y="${footY - 9}" width="8" height="8" transform="rotate(45 ${tx + 4} ${footY - 5})" fill="${t.acc}"/><text x="${tx + 16}" y="${footY}">${esc(text)}</text>`;
-      tx += 16;
-    } else el = `<text x="${tx}" y="${footY}">${lead ? `<tspan fill="${t.acc}">${esc(lead)}</tspan> ` : ""}${esc(text)}</text>`;
-    tx += 12.5 * MONO * ((lead ? lead.length + 1 : 0) + text.length) + 24;
-    return el;
-  });
-
-  const body = `${plate(t, W, H)}
-<g class="up m" font-size="14" ${delay(0.15)}><text x="${P}" y="58" fill="${t.acc}">${esc(no)}</text><text x="${R}" y="58" text-anchor="end" fill="${t.muted}">${esc(meta)}</text></g>
-<g class="s up" font-size="${titleSize}" font-weight="600" letter-spacing="${n(titleLs)}" fill="${t.ink}" ${delay(0.3)}>${titleLines.map((l, j) => `<text x="${P}" y="${n(titleY + j * titleLh)}">${esc(l)}</text>`).join("")}</g>
-<g class="s up" font-size="18" fill="${t.ink}" ${delay(0.45)}>${descLines.map((l, j) => `<text x="${P}" y="${descY + j * lh}">${esc(l)}</text>`).join("")}</g>
-<path d="M${P} ${footY - 26}H${R}" pathLength="1" stroke="${t.muted}" stroke-opacity=".5" class="draw" ${delay(0.5)}/>
-<g class="up m" font-size="12" letter-spacing=".5" fill="${t.muted}" ${delay(0.65)}>${tagEls.join("")}<text x="${R}" y="${footY}" text-anchor="end">${esc(link)} <tspan fill="${t.acc}">↗</tspan></text></g>
-${stamp}`;
-  return svg({ W, H, body, label: o.label });
+  const body = `${plate(t, W, H)}${artwork}
+<g class="s">
+  <rect x="${P}" y="${artH + 24}" width="${pillW}" height="31" rx="8" fill="${t.soft}"/>
+  <text x="${P + 13}" y="${artH + 45}" font-size="${metaSize}" font-weight="600" fill="${t.acc}">${esc(meta)}</text>
+  <g font-size="${titleSize}" font-weight="600" letter-spacing="${n(-titleSize * .025)}" fill="${t.ink}">${titleLines.map((line, i) =>
+    `<text x="${P}" y="${titleY + i * (titleSize + 5)}">${esc(line)}</text>`).join("")}</g>
+  <g font-size="20" fill="${t.muted}">${descLines.map((line, i) =>
+    `<text x="${P}" y="${descY + i * 26}">${esc(line)}</text>`).join("")}</g>
+  <g font-size="18" font-weight="600" fill="${t.acc}">
+    <text x="${P}" y="${footerY}">${esc(action)}</text>
+    <text x="${R}" y="${footerY}" text-anchor="end">↗</text>
+  </g>
+</g>`;
+  return svg({ W, H, body, label });
 }
 
-// Section header strip: number, title, a note on the right, and a ruler that draws across.
-export function section(t, { no, title, note = "" }) {
-  const W = 1200, H = 112, R = W - PAD;
+export function chip(t, { text, solid, icon = "↗" }) {
+  const size = 17, P = 16, H = 48;
+  const W = Math.ceil(P * 2 + measure(text, size, 0, 1) + 38);
+  const [bg, fg] = solid ? [t.action, "#ffffff"] : [t.surface, t.ink];
   const body = `
-<rect width="${W}" height="${H}" fill="${t.paper}"/>
-<g class="up" ${delay(0.1)}><text x="${PAD}" y="62" class="m" font-size="16" fill="${t.acc}">${esc(no)}</text><text x="${PAD + 52}" y="64" class="s" font-size="34" font-weight="600" letter-spacing="-1" fill="${t.ink}">${esc(title)}</text><text x="${R}" y="62" text-anchor="end" class="m" font-size="13" fill="${t.muted}">${esc(note)}</text></g>
-<path d="M${PAD} 86H${R}" pathLength="1" stroke="${t.ink}" stroke-width="1.5" class="draw" ${delay(0.2)}/>
-<g class="pop" ${delay(0.3)}><path d="M${PAD} 80v12" stroke="${t.ink}" stroke-width="1.5"/></g><g class="pop" ${delay(1.3)}><path d="M${R} 80v12" stroke="${t.ink}" stroke-width="1.5"/></g>`;
-  return svg({ W, H, body, label: `${no} ${title}${note ? `: ${note}` : ""}` });
-}
-
-// Link chip, sized to its text. `solid` inverts it for the primary link.
-export function chip(t, { text, solid }) {
-  const size = 15, P = 18, H = 48;
-  const W = Math.ceil(P * 2 + size * MONO * (text.length + 2));
-  const [bg, fg] = solid ? [t.ink, t.paper] : [t.paper, t.ink];
-  const body = `
-<rect width="${W}" height="${H}" fill="${t.paper}"/>
-<rect x=".75" y=".75" width="${W - 1.5}" height="${H - 1.5}" fill="${bg}" stroke="${t.ink}" stroke-width="1.5"/>
-<text x="${P}" y="${H / 2 + 5}" class="m" font-size="${size}" fill="${fg}">${esc(text)} <tspan fill="${solid ? fg : t.acc}">↗</tspan></text>`;
+<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="13" fill="${bg}" stroke="${solid ? bg : t.rule}" stroke-width="2"/>
+<rect x="${W - 38}" y="10" width="28" height="28" rx="7" fill="${solid ? "#ffffff" : t.soft}" fill-opacity="${solid ? ".18" : "1"}"/>
+<text x="${P}" y="30" class="s" font-size="${size}" font-weight="600" fill="${fg}">${esc(text)}</text>
+<text x="${W - 24}" y="30" text-anchor="middle" class="s" font-size="17" fill="${solid ? fg : t.acc}">${esc(icon)}</text>`;
   return svg({ W, H, body, label: text });
 }
 
