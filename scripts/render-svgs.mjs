@@ -6,6 +6,8 @@ import { join } from "node:path";
 import { THEMES, PAD, esc, n, measure, wrap, delay, box, frame, svg, card, section, chip, writeAll, picture, ROOT } from "./lib.mjs";
 
 const SITE = "https://mehmettalhairmak.me";
+const NAME = "Mehmet Talha Irmak";
+const ROLE = "Full Stack Software Developer";
 
 // ---------- hero ----------
 
@@ -13,23 +15,22 @@ const SPAN = [
   ["Device", "Swift · Kotlin · BLE"],
   ["Mobile", "React Native · Expo"],
   ["Web", "React · Next.js"],
-  ["Services", "Node.js · NestJS · Go"],
+  ["Services", "Python · TypeScript · Go"],
   ["Messaging", "RabbitMQ · BullMQ"],
   ["Data & cloud", "PostgreSQL · AWS · GCP"],
 ];
 
 const HERO_ALT =
-  "Mehmet Talha Irmak, Full Stack Engineer based in Turkey. TypeScript-focused with 4+ years building production software across mobile, web and backend. Hands-on AWS experience; exploring deeper cloud architecture and Go through personal projects.";
+  `${NAME}, ${ROLE} based in Türkiye. Backend services, mobile applications, and AWS infrastructure.`;
 
 function hero(t) {
   const W = 1200, H = 580, R = W - PAD;
   const size = 112, ls = -size * 0.055;
-  const line2 = "that hold up";
-  const dotX = PAD + measure(line2, size, ls);
+  const headline = ["Mehmet Talha", "Irmak"];
 
   // Title block, top right.
   const tb = { x: 868, y: 150, w: R - 868, row: 48 };
-  if (PAD + measure("I build systems", size, ls) > tb.x - 24) throw new Error("headline runs into the title block");
+  if (PAD + Math.max(...headline.map((line) => measure(line, size, ls))) > tb.x - 24) throw new Error("headline runs into the title block");
   const cell = (x, y, k, v, d) =>
     `<g class="up" ${delay(d)}><text x="${x + 14}" y="${y + 18}" class="m" font-size="10" letter-spacing="1.5" fill="${t.muted}">${k}</text><text x="${x + 14}" y="${y + 38}" class="s" font-size="16" fill="${t.ink}">${esc(v)}</text></g>`;
   const half = tb.x + tb.w / 2;
@@ -38,9 +39,9 @@ ${box(tb.x, tb.y, tb.w, tb.row * 3, `class="draw" fill="none" stroke="${t.ink}" 
 <path d="M${tb.x} ${tb.y + tb.row}H${R}M${tb.x} ${tb.y + tb.row * 2}H${R}M${half} ${tb.y + tb.row * 2}v${tb.row}" pathLength="1" class="draw" fill="none" stroke="${t.ink}" stroke-opacity=".6" ${delay(0.9)}/>
 ${cell(tb.x, tb.y, "FOCUS", "Backend · Cloud", 1.1)}
 <g class="pop" ${delay(1.6)}><circle cx="${R - 20}" cy="${tb.y + 24}" r="4" fill="${t.acc}"/><circle cx="${R - 20}" cy="${tb.y + 24}" r="4" fill="${t.acc}" class="pulse" ${delay(1.6)}/></g>
-${cell(tb.x, tb.y + tb.row, "IN PRODUCTION", "4+ years, end to end", 1.2)}
-${cell(tb.x, tb.y + tb.row * 2, "REV", "2026.10", 1.3)}
-${cell(half, tb.y + tb.row * 2, "SCALE", "1 : 1", 1.35)}`;
+${cell(tb.x, tb.y + tb.row, "EXPERIENCE", "4+ years", 1.2)}
+${cell(tb.x, tb.y + tb.row * 2, "LOCATION", "Türkiye", 1.3)}
+${cell(half, tb.y + tb.row * 2, "STATUS", "Open to work", 1.35)}`;
 
   // Working-span ruler; a packet runs device → cloud and each station flashes as it passes.
   const ry = 476, step = (R - PAD) / SPAN.length;
@@ -67,11 +68,10 @@ ${cell(half, tb.y + tb.row * 2, "SCALE", "1 : 1", 1.35)}`;
 @media (prefers-reduced-motion:reduce){.pk,.trail{display:none}}`;
 
   const body = `${frame(t, W, H, 3)}
-<g class="up" ${delay(0.1)}><text x="${PAD}" y="78" class="m" font-size="16" fill="${t.muted}">Mehmet Talha Irmak</text><text x="${R}" y="78" text-anchor="end" class="m" font-size="16" fill="${t.muted}">Full Stack Engineer · Turkey</text></g>
+<g class="up" ${delay(0.1)}><text x="${PAD}" y="78" class="m" font-size="16" fill="${t.muted}">Portfolio</text><text x="${R}" y="78" text-anchor="end" class="m" font-size="16" fill="${t.muted}">${esc(ROLE)}</text></g>
 <g class="s" font-size="${size}" font-weight="600" letter-spacing="${n(ls)}" fill="${t.ink}">
-<text x="${PAD}" y="236" class="up" ${delay(0.25)}>I build systems</text>
-<text x="${PAD}" y="350" class="up" ${delay(0.4)}>${line2}</text>
-<text x="${n(dotX)}" y="350" fill="${t.acc}" class="pop" ${delay(1.0)}>.</text>
+<text x="${PAD}" y="236" class="up" ${delay(0.25)}>${esc(headline[0])}</text>
+<text x="${PAD}" y="350" class="up" ${delay(0.4)}>${esc(headline[1])}</text>
 </g>
 ${titleBlock}
 <g class="up m" font-size="14" fill="${t.muted}" ${delay(drawStart)}><text x="${PAD}" y="${ry - 22}">Working span</text><text x="${R}" y="${ry - 22}" text-anchor="end">device → cloud</text></g>
@@ -201,13 +201,13 @@ ${packets}`;
 // ---------- cards ----------
 
 const PROJECTS = [
-  { slug: "dotquit", name: "DotQuit", period: "Oct 2026", desc: "Native macOS utility that quits apps when their last window closes." },
-  { slug: "snapshade", name: "SnapShade", period: "Mar 2026", archived: true, basedOn: "03", desc: "AI hairstyle transformation app on the BananaUltra architecture, narrowed to a single concept." },
-  { slug: "bananaultra", name: "BananaUltra", period: "Dec 2025", archived: true, explorer: true, desc: "Generative AI image platform, launched and monetised independently." },
-  { slug: "yuksi", name: "Yuksi", period: "Dec 2025 – Feb 2026", explorer: true, desc: "Uber-style on-demand logistics SaaS — mobile app, CRM and an event-driven backend." },
-  { slug: "8thsense", name: "8thSense", period: "Jun 2022 – Jul 2025", desc: "Enterprise IoT platform — cloud infrastructure and a real-time telemetry charting engine." },
-  { slug: "buscalia", name: "Buscalia", period: "Oct – Nov 2023", desc: "Real-time fleet monitoring dashboard for a Spanish logistics-tech startup." },
-  { slug: "depremyardim", name: "depremyardim", period: "Feb 2023", desc: "Crisis platform for rescue requests after the 6 February 2023 earthquakes." },
+  { slug: "dotquit", path: "/dotquit", name: "DotQuit", period: "Open source · Swift", desc: "Native macOS utility that quits apps when their last window closes." },
+  { slug: "app-intelligence-mcp", name: "App Intelligence MCP", period: "Open source · Go", desc: "MCP server for App Store keyword rankings and saved Mixpanel reports." },
+  { slug: "simless", name: "sim.less", period: "Neon Apps · Backend", desc: "Backend development for a travel eSIM app." },
+  { slug: "primeclass", name: "Primeclass", period: "Neon Apps · Full Stack", desc: "CMS and CRM development for an airport hospitality service." },
+  { slug: "yuksi", name: "Yuksi", period: "Dec 2025 – Feb 2026", desc: "Contributed to an unreleased React Native app and coordinated delivery across mobile, web, and backend work." },
+  { slug: "8thsense", name: "8thSense", period: "Eight · iOS & Android", desc: "Worked on an industrial monitoring app and related AWS services." },
+  { slug: "lubrivision", name: "LubriVision", period: "Eight · iOS & Android", desc: "Worked on a mobile app for oil analysis reports and equipment condition monitoring." },
 ];
 
 const SYSTEMS = [
@@ -220,7 +220,7 @@ const SYSTEMS = [
 const PRINCIPLES = [
   ["Money and state change atomically, or not at all.", "BananaUltra › Edge Functions", "/work/bananaultra/edge"],
   ["Keep slow work off the request path.", "Social Engine › BullMQ", "/work/social-engine/queue"],
-  ["Events over entanglement.", "Yuksi › Event pipeline", "/work/yuksi/mq"],
+  ["Separate concurrent fetching from live updates.", "RSS Aggregator", "/work/rss-aggregator"],
   ["A frame budget is a real budget.", "8thSense", "/work/8thsense"],
   ["Make the toolchain boring.", "8thSense", "/work/8thsense"],
   ["Reduce friction, then reduce cost.", "BananaUltra › Cloudflare R2", "/work/bananaultra/r2"],
@@ -236,7 +236,7 @@ function projectCard(t, p, i) {
   return card(t, {
     W: i === 0 ? 1200 : 600, H: i === 0 ? undefined : 300,
     no: `${pad2(i + 1)} / ${pad2(PROJECTS.length)}`, meta: p.period, title: p.name, desc: p.desc, tags,
-    link: `/work/${p.slug}`, archived: p.archived, label: `${pad2(i + 1)}. ${p.name}: ${p.desc} ${status}.`,
+    link: p.path ?? `/work/${p.slug}`, archived: p.archived, label: `${pad2(i + 1)}. ${p.name}: ${p.desc} ${status}.`,
   });
 }
 
@@ -346,14 +346,15 @@ ${small(980, top + 26, "REV")}<text x="996" y="${top + 62}" class="s" font-size=
 // ---------- README ----------
 
 const SECTIONS = {
-  work: { no: "01", title: "Selected work", note: `${PROJECTS.length} projects · newest first` },
-  systems: { no: "02", title: "Internal systems", note: "open source · github.com/nodemt" },
-  approach: { no: "03", title: "Engineering approach", note: "each one tested in production" },
+  work: { no: "01", title: "Projects", note: "independent and professional work" },
+  systems: { no: "02", title: "Open-source systems", note: "github.com/nodemt" },
+  approach: { no: "03", title: "Engineering approach", note: "examples from my projects" },
   writing: { no: "04", title: "Writing", note: "latest on Medium" },
-  bom: { no: "05", title: "Bill of materials", note: `${BOM.length} assemblies · ${BOM_TOTAL} parts` },
+  bom: { no: "05", title: "Technologies", note: `${BOM.length} assemblies · ${BOM_TOTAL} parts` },
 };
 const CHIPS = {
   site: { text: "mehmettalhairmak.me", solid: true, href: SITE },
+  resume: { text: "Download CV", href: `${SITE}/Mehmet-Talha-Irmak-CV.pdf` },
   linkedin: { text: "LinkedIn", href: "https://linkedin.com/in/mehmettalhairmak" },
   medium: { text: "Medium", href: "https://medium.com/@mehmetirmaakk" },
   email: { text: "mtalhairmak@gmail.com", href: "mailto:mtalhairmak@gmail.com" },
@@ -374,15 +375,19 @@ async function readme() {
 <p>${a(SITE, picture("assets/hero", HERO_ALT))}</p>
 
 <p>
-${["site", "linkedin", "medium", "email"].map(chipLink).join("\n")}
+${["site", "resume", "linkedin", "email"].map(chipLink).join("\n")}
 </p>
+
+I build backend services with Python and TypeScript, mobile apps with React Native, and infrastructure on AWS. My open-source work includes Go services and native macOS software.
+
+**Open to Full Stack, Backend, and Mobile Developer roles** in İstanbul, Kocaeli, and remotely. Available to start immediately.
 
 ${head("work")}
 
 <p>
 ${PROJECTS.map((p, i) => {
   const status = [p.period, p.archived && "archived", p.explorer && "explorable architecture on the site", p.basedOn && `shares project ${p.basedOn}'s architecture`].filter(Boolean).join("; ");
-  return a(`${SITE}/work/${p.slug}`, picture(`assets/work/${p.slug}`, `${pad2(i + 1)}. ${p.name}: ${p.desc} ${status}.`, `width="${i === 0 ? "98.5%" : "49%"}"`));
+  return a(`${SITE}${p.path ?? `/work/${p.slug}`}`, picture(`assets/work/${p.slug}`, `${pad2(i + 1)}. ${p.name}: ${p.desc} ${status}.`, `width="${i === 0 ? "98.5%" : "49%"}"`));
 }).join("\n")}
 </p>
 
